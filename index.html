@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clock">
+<title>Clock</title>
+<style>
+:root{--c:#85a8ea}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{position:fixed;inset:0;cursor:pointer}
+svg{width:100%;height:100%;display:block}
+text{font-family:-apple-system,system-ui,sans-serif;font-size:86px;fill:#fff}
+.c{fill:var(--c)}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 2576 1188">
+<g id="all"><g id="time" class="c"></g>
+<text x="1894" y="225"><tspan id="day" class="c"></tspan> <tspan id="num"></tspan></text><text id="temp" x="1896" y="325"></text></g>
+</svg>
+<script>
+const D=["M-190.5 819.1V373.9Q-190.5 272.3 -141.4 216.6Q-92.4 161.0 0.0 161.0Q92.4 161.0 141.4 216.6Q190.5 272.3 190.5 373.9V819.1Q190.5 920.7 141.4 976.4Q92.4 1032.0 0.0 1032.0Q-92.4 1032.0 -141.4 976.4Q-190.5 920.7 -190.5 819.1ZM65.0 827.6V365.4Q65.0 282.0 0.0 282.0Q-65.0 282.0 -65.0 365.4V827.6Q-65.0 911.0 0.0 911.0Q65.0 911.0 65.0 827.6Z", "M2.9 373.9H-128.3V279.6Q-74.7 279.6 -42.2 269.9Q-9.7 260.2 9.7 237.8Q29.1 215.4 43.9 173.1H128.3V1019.9H2.9Z", "M-187.1 928.0Q-187.1 837.2 -159.7 772.5Q-132.3 707.8 -61.6 629.2Q8.0 550.5 34.8 494.9Q61.6 439.2 61.6 378.8Q61.6 324.3 45.1 303.1Q28.5 282.0 -3.4 282.0Q-68.4 282.0 -68.4 365.4V456.2H-187.1V373.9Q-187.1 271.1 -139.2 216.0Q-91.3 161.0 0.0 161.0Q91.3 161.0 139.2 216.0Q187.1 271.1 187.1 373.9Q187.1 451.3 152.3 525.1Q117.5 598.9 31.9 694.5Q-24.0 757.4 -43.3 796.7Q-62.7 836.0 -62.7 880.8V898.9H175.7V1019.9H-187.1Z", "M-187.1 821.5V752.6H-68.4V827.6Q-68.4 911.0 -3.4 911.0Q28.5 911.0 45.1 889.9Q61.6 868.7 61.6 815.5V746.5Q61.6 688.4 42.2 663.6Q22.8 638.8 -20.5 638.8H-62.7V517.9H-17.1Q20.5 517.9 39.4 497.3Q58.2 476.7 58.2 428.3V366.7Q58.2 323.1 41.1 302.5Q24.0 282.0 -4.6 282.0Q-65.0 282.0 -65.0 360.6V416.3H-183.7V371.5Q-183.7 269.9 -136.3 215.4Q-89.0 161.0 0.0 161.0Q90.1 161.0 136.9 214.8Q183.7 268.7 183.7 370.3V400.5Q183.7 469.5 162.0 511.2Q140.3 553.0 94.7 571.1V573.5Q143.7 592.9 165.4 636.4Q187.1 680.0 187.1 747.7V822.7Q187.1 924.3 139.7 978.2Q92.4 1032.0 0.0 1032.0Q-92.4 1032.0 -139.7 977.6Q-187.1 923.1 -187.1 821.5Z", "M27.4 866.3H-212.2V745.3L16.0 173.1H152.9V745.3H212.2V866.3H152.9V1019.9H27.4ZM27.4 745.3V415.0H25.1L-98.1 745.3Z", "M-187.1 819.1V752.6H-68.4V828.8Q-68.4 911.0 -3.4 911.0Q61.6 911.0 61.6 828.8V638.8Q61.6 555.4 -3.4 555.4Q-68.4 555.4 -68.4 638.8V646.1H-187.1L-164.3 173.1H166.5V294.1H-52.5L-62.7 496.1H-60.5Q-25.1 434.4 47.9 434.4Q116.4 434.4 151.7 484.0Q187.1 533.6 187.1 628.0V819.1Q187.1 921.9 139.2 977.0Q91.3 1032.0 0.0 1032.0Q-91.3 1032.0 -139.2 977.0Q-187.1 921.9 -187.1 819.1Z", "M-190.5 819.1V381.2Q-190.5 161.0 1.1 161.0Q92.4 161.0 140.3 216.0Q188.2 271.1 188.2 373.9V389.6H69.6V365.4Q69.6 282.0 4.6 282.0Q-30.8 282.0 -47.9 305.0Q-65.0 327.9 -65.0 386.0V548.1H-62.7Q-29.7 474.3 51.3 474.3Q119.8 474.3 155.1 523.9Q190.5 573.5 190.5 667.9V819.1Q190.5 920.7 141.4 976.4Q92.4 1032.0 0.0 1032.0Q-92.4 1032.0 -141.4 976.4Q-190.5 920.7 -190.5 819.1ZM65.0 828.8V678.8Q65.0 595.3 0.0 595.3Q-65.0 595.3 -65.0 678.8V828.8Q-65.0 911.0 0.0 911.0Q65.0 911.0 65.0 828.8Z", "M65.0 294.1H-188.2V173.1H188.2V289.2L-8.0 1019.9H-135.7Z", "M-196.2 822.7V747.7Q-196.2 684.8 -176.8 641.9Q-157.4 598.9 -114.1 574.7V572.3Q-154.0 549.3 -172.8 508.8Q-191.6 468.3 -191.6 405.4V370.3Q-191.6 268.7 -142.0 214.8Q-92.4 161.0 0.0 161.0Q92.4 161.0 142.0 214.8Q191.6 268.7 191.6 370.3V405.4Q191.6 526.3 114.1 572.3V574.7Q157.4 598.9 176.8 641.9Q196.2 684.8 196.2 747.7V822.7Q196.2 924.3 145.4 978.2Q94.7 1032.0 0.0 1032.0Q-94.7 1032.0 -145.4 978.2Q-196.2 924.3 -196.2 822.7ZM66.2 433.2V366.7Q66.2 282.0 0.0 282.0Q-66.2 282.0 -66.2 366.7V433.2Q-66.2 517.9 0.0 517.9Q66.2 517.9 66.2 433.2ZM70.7 815.5V734.4Q70.7 638.8 0.0 638.8Q-70.7 638.8 -70.7 734.4V815.5Q-70.7 911.0 0.0 911.0Q70.7 911.0 70.7 815.5Z", "M-188.2 819.1V803.4H-69.6V827.6Q-69.6 911.0 -4.6 911.0Q30.8 911.0 47.9 888.0Q65.0 865.1 65.0 807.0V644.9H62.7Q29.7 718.7 -51.3 718.7Q-119.8 718.7 -155.1 669.1Q-190.5 619.5 -190.5 525.1V373.9Q-190.5 272.3 -141.4 216.6Q-92.4 161.0 0.0 161.0Q92.4 161.0 141.4 216.6Q190.5 272.3 190.5 373.9V811.8Q190.5 1032.0 -1.1 1032.0Q-92.4 1032.0 -140.3 977.0Q-188.2 921.9 -188.2 819.1ZM65.0 514.2V364.2Q65.0 282.0 0.0 282.0Q-65.0 282.0 -65.0 364.2V514.2Q-65.0 597.7 0.0 597.7Q65.0 597.7 65.0 514.2Z"];
+const colors=['#85a8ea','#fff','#ff9f0a','#30d158','#ff2d1a'];
+let i=0;try{i=+localStorage.getItem('c2')||0}catch(e){}
+const $=id=>document.getElementById(id);
+const paint=()=>document.documentElement.style.setProperty('--c',colors[i%colors.length]);
+const digit=(d,x)=>`<path transform="translate(${x},0)" d="${D[d]}"/>`;
+// weather from open-meteo.com (free, no key); needs Wi-Fi and location permission
+let pos=null,got=0;
+try{pos=JSON.parse(localStorage.getItem('pos'))}catch(e){}
+function locate(){
+  navigator.geolocation?.getCurrentPosition(p=>{
+    pos=[+p.coords.latitude.toFixed(2),+p.coords.longitude.toFixed(2)];
+    try{localStorage.setItem('pos',JSON.stringify(pos))}catch(e){}
+    weather();
+  },()=>{},{timeout:20000});
+}
+async function weather(){
+  if(!pos)return;
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos[0]}&longitude=${pos[1]}&current=temperature_2m`,{cache:'no-store'});
+    const t=(await r.json()).current.temperature_2m;
+    $('temp').textContent=Math.round(t)+'\u00b0C';got=Date.now();
+  }catch(e){}
+}
+function tick(){
+  const n=new Date(),h=String(n.getHours()%12||12),m=n.getMinutes(),mm=String(m).padStart(2,'0');
+  let s=digit(h.at(-1),439)+(h.length>1?digit(h[0],-1):'')+
+    '<ellipse cx="764" cy="373" rx="74" ry="77"/><ellipse cx="764" cy="820" rx="74" ry="77"/>'+
+    digit(mm[0],1097)+digit(mm[1],1537);
+  $('time').innerHTML=s;
+  // two-digit hours: shrink so the date still fits
+  $('time').setAttribute('transform',h.length>1?'translate(348,99) scale(.833)':'');
+  $('day').textContent=n.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase();
+  $('num').textContent=n.getDate();
+  if(got&&Date.now()-got>36e5*2)$('temp').textContent=''; // never show a stale reading
+  // small shift each minute so nothing sits in one spot
+  $('all').setAttribute('transform',`translate(${(m%5-2)*3},${(m%3-1)*3})`);
+}
+async function awake(){try{await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('click',()=>{i++;try{localStorage.setItem('c2',i%colors.length)}catch(e){}paint();awake();if(!got)locate()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();awake()}});
+paint();tick();setInterval(tick,1000);awake();
+weather();locate();setInterval(weather,9e5);addEventListener('online',weather);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
