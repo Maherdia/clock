@@ -9,7 +9,7 @@
 <title>Clock</title>
 <style>
 :root{--c:#85a8ea}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
 body{position:fixed;inset:0;cursor:pointer}
 svg{width:100%;height:100%;display:block}
 text{font-family:-apple-system,system-ui,sans-serif;font-size:86px;fill:#fff}
@@ -61,7 +61,25 @@ function tick(){
   $('all').setAttribute('transform',`translate(${(m%5-2)*3},${(m%3-1)*3})`);
 }
 async function awake(){try{await navigator.wakeLock.request('screen')}catch(e){}}
-document.addEventListener('click',()=>{i++;try{localStorage.setItem('c2',i%colors.length)}catch(e){}paint();awake();if(!got)locate()});
+// swipe up/down = brighter/dimmer, tap = next color
+let level=1,y0=null,l0=1,moved=false;
+try{level=+localStorage.getItem('dim')||1}catch(e){}
+const dim=()=>document.querySelector('svg').style.opacity=level;
+document.addEventListener('pointerdown',e=>{y0=e.clientY;l0=level;moved=false});
+document.addEventListener('pointermove',e=>{
+  if(y0===null)return;
+  const d=y0-e.clientY;
+  if(Math.abs(d)>10)moved=true;
+  if(moved){level=Math.min(1,Math.max(.1,l0+d/(innerHeight*.8)));dim()}
+});
+document.addEventListener('pointerup',()=>{
+  if(y0===null)return;y0=null;
+  if(moved){try{localStorage.setItem('dim',level)}catch(e){}}
+  else{i++;try{localStorage.setItem('c2',i%colors.length)}catch(e){}paint();if(!got)locate()}
+  awake();
+});
+document.addEventListener('pointercancel',()=>{y0=null});
+dim();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();awake()}});
 paint();tick();setInterval(tick,1000);awake();
 weather();locate();setInterval(weather,9e5);addEventListener('online',weather);
